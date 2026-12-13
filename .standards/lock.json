@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "tqer39/dev-standards",
-  "version": "0.4.54",
-  "bundleSha256": "e1071600c40194fb8aeab71e7f7524ba22b07c2f5782a4f891d70c4bcf406105",
+  "version": "0.4.55",
+  "bundleSha256": "d36d907daba304786786f9564175f7557f1558440eebf0205b5f2a357766a5be",
   "gitignoreSha256": "630b7d047b9506e68b4a08db643d18055b3fa41bd39a81e7c13f07b44d25ab7d",
   "gitignoreUrl": "https://www.toptal.com/developers/gitignore/api/go,linux,macos,windows",
   "goVersion": "1.27.4"

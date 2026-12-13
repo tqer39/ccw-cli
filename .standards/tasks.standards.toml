@@ -14,7 +14,14 @@ run = "dev-standards format-check"
 run = "go test ./..."
 
 [build]
-run = "go build -o bin/ ./..."
+run = '''
+tracked="$(git ls-files -- bin)" || exit 1
+if [ -n "${tracked}" ]; then
+  echo "build: 中止: bin/ に追跡中のファイルがある。go build -o bin/ ./... が上書きしうるので、bin/ から移してから実行する" >&2
+  exit 1
+fi
+go build -o bin/ ./...
+'''
 
 [check]
 depends = ["standards:check", "lint", "format:check", "test"]
