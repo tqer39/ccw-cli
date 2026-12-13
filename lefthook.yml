@@ -2,6 +2,13 @@
 # See https://lefthook.dev/configuration/ for details.
 pre-commit:
   parallel: true
+  # dev-standards の生成物は state.json と照合されるので、整形や検査で書き換えない
+  exclude:
+    - ".standards/**"
+    - ".editorconfig"
+    - ".gitattributes"
+    - ".gitignore"
+    - "mise.toml"
   commands:
     # ── セーフティ系 ──
     check-added-large-files:

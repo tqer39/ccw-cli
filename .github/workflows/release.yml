@@ -33,24 +33,34 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Create GitHub Release (tag も同時に作成)
+      # tag は mise run release（.standards/release/release.sh）が確かめたコミットに push し、
+      # その tag の上でこのワークフローを起動する。ワークフローは tag を作らず、
+      # 起動した tag が checkout したコミットを指していることだけを確かめる。
+      - name: Verify tag points to GITHUB_SHA
+        run: |
+          git fetch --no-tags origin "+refs/tags/$VERSION:refs/tags/$VERSION" ||
+            { echo "::error::tag $VERSION が origin にない。mise run release で tag を push してから起動する"; exit 1; }
+          tag_sha="$(git rev-parse "refs/tags/$VERSION^{commit}")"
+          if [ "$tag_sha" != "$GITHUB_SHA" ]; then
+            echo "::error::tag $VERSION ($tag_sha) が起動したコミット ($GITHUB_SHA) と一致しない。tag の上で起動する"
+            exit 1
+          fi
+
+      - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # 途中で止まった run をやり直せるよう、Release がすでにあれば作らずに goreleaser へ進む。
           if gh release view "$VERSION" >/dev/null 2>&1; then
-            echo "::error::release $VERSION already exists"
-            exit 1
+            echo "release $VERSION already exists; goreleaser で asset を追記する"
+            exit 0
           fi
-          # gh release create は GitHub REST API 経由で tag + release を同時生成する。
-          # NOTE: --draft にすると tag ref が publish まで作られず goreleaser / git fetch が
-          # 失敗するため、非 draft で即 publish する。goreleaser は release.mode=append で
-          # この既存 release に asset を追記する。
+          # --verify-tag で、tag がなければ作らずに失敗させる。
+          # 非 draft で即 publish し、goreleaser は release.mode=append でこの release に asset を追記する。
           gh release create "$VERSION" \
-            --target "$GITHUB_SHA" \
+            --verify-tag \
             --title "$VERSION" \
             --generate-notes
-          # tag が remote に作られたのでローカルでも取得しておく (goreleaser が参照する)
-          git fetch origin "refs/tags/$VERSION:refs/tags/$VERSION"
 
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
