@@ -1,7 +1,7 @@
 // Command ccw launches Claude Code in an isolated git worktree.
 //
 // Phase 3 status: -h / -v / -n / -s and the picker are at parity with the
-// bash implementation. The bash `bin/ccw` is kept as a transitional fallback.
+// bash implementation. The bash `scripts/ccw.bash` is kept as a transitional fallback.
 package main
 
 import (

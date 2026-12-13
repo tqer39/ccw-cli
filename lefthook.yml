@@ -46,10 +46,10 @@ pre-commit:
 
     # ── Shell ──
     shellcheck:
-      glob: "{*.sh,*.bash,*.bats,bin/ccw}"
+      glob: "{*.sh,*.bash,*.bats,scripts/ccw.bash}"
       run: shellcheck {staged_files}
     shfmt:
-      glob: "{*.sh,*.bash,bin/ccw}"
+      glob: "{*.sh,*.bash,scripts/ccw.bash}"
       run: shfmt -d -i 2 -ci -bn {staged_files}
 
     # ── YAML / Actions ──

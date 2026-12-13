@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 
-CCW="${BATS_TEST_DIRNAME}/../bin/ccw"
+CCW="${BATS_TEST_DIRNAME}/../scripts/ccw.bash"
 
 setup() {
   TMP_REPO="$(cd "$(mktemp -d)" && pwd -P)"

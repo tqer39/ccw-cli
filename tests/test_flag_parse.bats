@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 
-CCW="${BATS_TEST_DIRNAME}/../bin/ccw"
+CCW="${BATS_TEST_DIRNAME}/../scripts/ccw.bash"
 
 @test "-h prints usage" {
   run "$CCW" -h

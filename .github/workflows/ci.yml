@@ -68,7 +68,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y shellcheck
-          shellcheck bin/ccw
+          shellcheck scripts/ccw.bash
 
   shfmt:
     runs-on: ubuntu-latest
@@ -84,7 +84,7 @@ jobs:
           go install mvdan.cc/sh/v3/cmd/shfmt@latest
           echo "$HOME/go/bin" >> "$GITHUB_PATH"
       - name: Check formatting
-        run: shfmt -d -i 2 -ci bin/ccw
+        run: shfmt -d -i 2 -ci scripts/ccw.bash
 
   bats:
     runs-on: ubuntu-latest
