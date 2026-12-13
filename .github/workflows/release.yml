@@ -38,6 +38,10 @@ jobs:
       # 起動した tag が checkout したコミットを指していることだけを確かめる。
       - name: Verify tag points to GITHUB_SHA
         run: |
+          if [ "$GITHUB_REF" != "refs/tags/$VERSION" ]; then
+            echo "::error::tag $VERSION の上で起動する（got: $GITHUB_REF）"
+            exit 1
+          fi
           git fetch --no-tags origin "+refs/tags/$VERSION:refs/tags/$VERSION" ||
             { echo "::error::tag $VERSION が origin にない。mise run release で tag を push してから起動する"; exit 1; }
           tag_sha="$(git rev-parse "refs/tags/$VERSION^{commit}")"
