@@ -23,6 +23,10 @@ jobs:
       - name: Tap tqer39/homebrew-tap
         run: brew tap tqer39/tap
 
+      # Homebrew は信頼を明示していない非公式 tap の Formula を読み込まない
+      - name: Trust formula
+        run: brew trust --formula tqer39/tap/ccw
+
       # `--strict` は次の release（goreleaser test テンプレートが `bin/"ccw"`
       # 形式に修正される）以降に再有効化する。それまでは `--online` のみで
       # URL 到達性・sha256 一致・syntax を検証する。
