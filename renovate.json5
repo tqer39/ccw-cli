@@ -7,7 +7,10 @@
     {
       "description": "dev-standards の生成物は state.json と照合されるので、直接は更新しない",
       "matchFileNames": [
-        "mise.toml"
+        "mise.toml",
+        ".github/workflows/dev-standards.yml",
+        ".github/workflows/dev-standards-version-lag.yml",
+        ".github/workflows/dev-standards-dependabot-alerts.yml"
       ],
       "enabled": false
     },

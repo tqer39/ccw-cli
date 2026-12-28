@@ -109,7 +109,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
-          node-version: 'lts/*'
+          node-version: '26.15.1'
       - name: Run cspell
         run: |
           npm exec -y --package=cspell -- cspell lint \
