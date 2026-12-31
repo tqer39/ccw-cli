@@ -1,8 +1,8 @@
 class Ccw < Formula
   desc "Launch Claude Code in an isolated git worktree"
   homepage "https://github.com/tqer39/ccw-cli"
-  url "https://github.com/tqer39/ccw-cli/archive/refs/tags/v0.28.0.tar.gz"
-  sha256 "46817bcc381a545bcd0e6274d87502b890ba3dc93357296defa2d1e061e78ab4"
+  url "https://github.com/tqer39/ccw-cli/archive/refs/tags/v0.29.0.tar.gz"
+  sha256 "e1dc1cc46e02e8a462b3b99d6c18c3bfbf69f93c94664356d59d467fbaf0fd98"
   license "MIT"
   head "https://github.com/tqer39/ccw-cli.git", branch: "main"
 
